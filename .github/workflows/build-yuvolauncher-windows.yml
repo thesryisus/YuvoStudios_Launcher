@@ -80,6 +80,10 @@ jobs:
           
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           
+          & source/cmake/vcpkg/vcpkg.exe install --x-manifest-root=source --triplet x64-windows --host-triplet x64-windows --disable-metrics
+          
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          
 
 
       - name: Configure
@@ -196,6 +200,8 @@ jobs:
           
           if-no-files-found: error
           
+
+
 
 
 
