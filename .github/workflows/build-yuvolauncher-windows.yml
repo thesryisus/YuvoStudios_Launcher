@@ -96,28 +96,8 @@ jobs:
           
         run: |
         
-          cmake -S source -B build -G "Visual Studio 17 2022" -A x64 `
+          cmake -S source -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows -DLauncher_BUILD_PLATFORM=github-windows -DLauncher_BUILD_ARTIFACT=YuvoLauncher-Windows-MSVC -DLauncher_UPDATER_GITHUB_REPO= -DLauncher_META_URL= -DLauncher_NEWS_RSS_URL= -DLauncher_MSA_CLIENT_ID= -DLauncher_CURSEFORGE_API_KEY= -DQt6_DIR="$env:QT_ROOT_DIR/lib/cmake/Qt6"
           
-            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" `
-            
-            -DVCPKG_TARGET_TRIPLET=x64-windows `
-            
-            -DLauncher_BUILD_PLATFORM=github-windows `
-            
-            -DLauncher_BUILD_ARTIFACT=YuvoLauncher-Windows-MSVC `
-            
-            -DLauncher_UPDATER_GITHUB_REPO= `
-            
-            -DLauncher_META_URL= `
-            
-            -DLauncher_NEWS_RSS_URL= `
-            
-            -DLauncher_MSA_CLIENT_ID= `
-            
-            -DLauncher_CURSEFORGE_API_KEY= `
-            
-            -DQt6_DIR="$env:QT_ROOT_DIR/lib/cmake/Qt6"
-            
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           
 
@@ -200,16 +180,6 @@ jobs:
           
           if-no-files-found: error
           
-
-
-
-
-
-
-
-
-
-
 
 
 
