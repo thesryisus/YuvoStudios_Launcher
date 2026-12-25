@@ -142,7 +142,7 @@ jobs:
           
           Invoke-WebRequest 'https://github.com/negrutiu/nsis-nscurl/releases/download/v24.9.26.122/NScurl.zip' -OutFile NSISPlugins/NScurl.zip
           
-          Expand-Archive NSISPlugins/NScurl.zip -DestinationPath NSISPlugins/NScurl -Force
+          Expand-Archive NSISPlugins/NScurl.zip -Destina tionPath NSISPlugins/NScurl -Force
           
           Push-Location install
           
